@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Galaxy Furnitures</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--clr-bg-darker);
+            color: white;
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar-nav {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--clr-text-gray);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--clr-primary);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+            width: calc(100% - 250px);
+            background-color: var(--clr-bg-light);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--clr-primary);
+        }
+
+        .stat-title {
+            color: var(--clr-text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--clr-secondary);
+        }
+
+        /* Order Table */
+        .table-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #fcfcfc;
+            color: var(--clr-secondary);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--clr-primary);
+            cursor: pointer;
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .action-btn:hover {
+            color: var(--clr-secondary);
+        }
+
+        /* Modal for Payment/Withdrawal Updates */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Form elements reset for modal */
+        .modal input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .modal button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/images/galaxy_logo.png" alt="Galaxy Furnitures" style="max-height: 40px; width: auto;">
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#"><i class="fa-solid fa-clipboard-list"></i> Orders & Tracking</a>
+                <a href="#"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawals</a>
+                <a href="index.html" style="margin-top:auto"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h2 style="font-family: var(--font-heading); color: var(--clr-secondary);">Order Management Hub</h2>
+                    <p class="text-light-gray">Track serial numbers, advances, and remaining balances.</p>
+                </div>
+                <button class="btn-primary" onclick="clearAllData()"><i class="fa-solid fa-trash"></i> Reset
+                    Data</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Total Orders</div>
+                    <div class="stat-value" id="stat-total-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Expected Revenue</div>
+                    <div class="stat-value" id="stat-total-revenue">Rs 0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Advances Received</div>
+                    <div class="stat-value" id="stat-advances" style="color:#28a745;">Rs 0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Remaining to Collect</div>
+                    <div class="stat-value" id="stat-remaining" style="color:#dc3545;">Rs 0</div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <h3>Recent Bookings</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serial No.</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Item</th>
+                            <th>Total (Rs)</th>
+                            <th>Advance (Rs)</th>
+                            <th>Remaining (Rs)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <!-- Javascript will populate this -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Payment Update -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Payment</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <p>Updating order: <strong id="modal-serial"></strong></p>
+            <p class="text-light-gray" style="font-size:0.9rem; margin-bottom:1rem;">Add an additional payment amount to
+                update the advance and remaining balance.</p>
+
+            <label>Amount Received (Rs)</label>
+            <input type="number" id="update-amount" placeholder="e.g. 10000">
+
+            <button class="btn-primary" onclick="processPayment()">Confirm Payment / Withdrawal</button>
+        </div>
+        <!-- WhatsApp Float -->
+        <a href="https://wa.me/923008486866" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Booking | Galaxy Furnitures</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .booking-section {
+            padding-top: 150px;
+            min-height: 80vh;
+        }
+
+        .form-container {
+            background: var(--clr-bg-white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--clr-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23333"><path d="M4 6l4 4 4-4"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        #booking-success {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        #booking-success i {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Reusable Navbar (Hardcoded for simplicity in multi-page without framework) -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/galaxy_logo.png" alt="Galaxy Furnitures" style="max-height: 50px; width: auto;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="domestic.html">Domestic</a>
+                <a href="office.html">Office</a>
+                <a href="packages.html">Packages</a>
+                <a href="about.html">About</a>
+                <a href="booking.html" class="btn-primary">Book Order</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-nav">
+        <div class="close-btn"><i class="fa-solid fa-xmark"></i></div>
+        <div class="mobile-links">
+            <a href="index.html">Home</a>
+            <a href="domestic.html">Domestic Furniture</a>
+            <a href="office.html">Office Furniture</a>
+            <a href="packages.html">Packages & Deals</a>
+            <a href="about.html">About Us</a>
+            <a href="booking.html" class="btn-primary">Book Order</a>
+        </div>
+    </div>
+
+    <!-- Booking Form -->
+    <section class="section booking-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Book <span class="highlight">Your Order</span></h2>
+                <p>Fill out the form below to initiate your purchase. Our team will contact you to confirm details and
+                    shipping.</p>
+            </div>
+
+            <div class="form-container" id="booking-container">
+                <form id="booking-form">
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label class="form-label" for="b-name">Full Name</label>
+                            <input type="text" id="b-name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="b-phone">Phone Number</label>
+                            <input type="tel" id="b-phone" class="form-control" required placeholder="+92 300 1234567">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="b-address">Complete Shipping Address</label>
+                        <input type="text" id="b-address" class="form-control" required
+                            placeholder="House 123, Street 4, Phase 5...">
+                    </div>
+
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label class="form-label" for="b-item">Item/Package Interested In</label>
+                            <select id="b-item" class="form-control" required>
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="Chinioti Sofa Set">Chinioti Sofa Set</option>
+                                <option value="Bridal Bedroom Set">Bridal Bedroom Set</option>
+                                <option value="Traditional Dining Set">Traditional Dining Set</option>
+                                <option value="Executive Office Desk">Executive Office Desk</option>
+                                <option value="Complete Wedding Package">Complete Wedding Package - Deal 1</option>
+                                <option value="Custom Order">Other / Custom Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="b-total">Total Agreed Amount (PKR)</label>
+                            <input type="number" id="b-total" class="form-control" required placeholder="e.g. 150000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="b-advance">Advance Payment Submitted (PKR)</label>
+                        <input type="number" id="b-advance" class="form-control" required placeholder="e.g. 50000">
+                        <small class="text-light-gray">Minimum 30% advance required for booking.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="b-notes">Special Requirements / Notes</label>
+                        <textarea id="b-notes" class="form-control" rows="4"
+                            placeholder="Fabric color requests, specific dimensions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large" style="width: 100%; margin-top: 1rem;">Submit
+                        Order Booking</button>
+                </form>
+            </div>
+
+            <div class="form-container" id="booking-success">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2>Order Booking Received!</h2>
+                <p>Thank you. Your order has been submitted into our system.</p>
+                <div style="background:var(--clr-bg-light); padding:2rem; border-radius:8px; margin: 2rem 0;">
+                    <p class="text-light-gray" style="margin-bottom:0.5rem; text-transform:uppercase;">Your Serial
+                        Number</p>
+                    <h3 id="success-serial"
+                        style="font-size:2.5rem; color:var(--clr-primary); font-family:var(--font-heading);">GF-12345
+                    </h3>
+                </div>
+                <p>Please save this Serial Number for tracking and future payments.</p>
+                <a href="index.html" class="btn-outline"
+                    style="color:var(--clr-secondary); border-color:var(--clr-secondary); margin-top:1rem;">Return
+                    Home</a>
+            </div>
+        </div>
+        <!-- WhatsApp Float -->
+        <a href="https://wa.me/923008486866" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <script src="script.js"></script>
+        <script src="booking.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Furnitures | Premium Domestic & Office Furniture</title>
+    <meta name="description"
+        content="Discover premium domestic and office furniture at Galaxy Furnitures. Elevate your space with our luxury designs and ergonomic solutions.">
+
+    <!-- Google Fonts: Outfit & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/galaxy_logo.png" alt="Galaxy Furnitures" style="max-height: 50px; width: auto;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active-link">Home</a>
+                <a href="domestic.html">Domestic</a>
+                <a href="office.html">Office</a>
+                <a href="packages.html">Packages</a>
+                <a href="about.html">About</a>
+                <a href="booking.html" class="btn-primary">Book Order</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-nav">
+        <div class="close-btn"><i class="fa-solid fa-xmark"></i></div>
+        <div class="mobile-links">
+            <a href="index.html">Home</a>
+            <a href="domestic.html">Domestic Furniture</a>
+            <a href="office.html">Office Furniture</a>
+            <a href="packages.html">Packages & Deals</a>
+            <a href="about.html">About Us</a>
+            <a href="booking.html" class="btn-primary">Book Order</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero"
+        style="background-image: url('assets/images/package_banner.png'); min-height: 500px;">
+        <div class="hero-overlay"
+            style="background: linear-gradient(to top, rgba(10,11,14,1) 0%, rgba(10,11,14,0.4) 100%);"></div>
+        <div class="hero-content fade-in-up" style="text-align:center;">
+            <h1>Exclusive <br> <span class="text-gradient">Bundle Packages</span></h1>
+            <p style="margin: 0 auto 2rem;">Save big with our meticulously curated furniture sets designed for perfect
+                harmony.</p>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="section bg-light">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="subtitle">Offers & Bundles</span>
+                <h2>Premium <span class="highlight">Packages</span></h2>
+                <p>Complete room setups at unmatched value.</p>
+            </div>
+
+            <div class="product-grid" style="grid-template-columns: 1fr 1fr;">
+                <!-- Package 1 -->
+                <div class="product-card reveal delay-1" style="border: 2px solid var(--clr-primary);">
+                    <div class="img-placeholder" style="height: 250px;">
+                        <img src="assets/images/bridal_bed.png" alt="Wedding Package" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Complete Wedding Package (Deal 1)</h3>
+                        <p class="category">Bedroom + Dining + Living</p>
+                        <ul class="text-light-gray"
+                            style="margin: 1rem 0; font-size: 0.95rem; list-style: disc; padding-left: 1.5rem;">
+                            <li>Bridal Bedroom Set (Chinioti)</li>
+                            <li>6-Seater Traditional Dining</li>
+                            <li>7-Seater Royal Sofa Set</li>
+                        </ul>
+                        <div
+                            style="font-size: 1.5rem; font-weight:700; color:var(--clr-secondary); margin-bottom: 1rem;">
+                            Rs 1,250,000 <span style="font-size: 1rem; color:#dc3545; text-decoration: line-through;">Rs
+                                1,500,000</span>
+                        </div>
+                        <a href="booking.html" class="btn-primary" style="width:100%">Book Deal Now</a>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="product-card dark-card reveal delay-2">
+                    <div class="img-placeholder" style="height: 250px;">
+                        <img src="assets/images/desk.png" alt="Executive Office Package" loading="lazy">
+                    </div>
+                    <div class="product-info text-white">
+                        <h3>Executive Office Setup</h3>
+                        <p class="category text-gold">Complete Workspace</p>
+                        <ul class="text-light-gray"
+                            style="margin: 1rem 0; font-size: 0.95rem; list-style: disc; padding-left: 1.5rem;">
+                            <li>Glass Executive Desk</li>
+                            <li>Ergonomic Leather Chair</li>
+                            <li>2x Visitor Chairs</li>
+                        </ul>
+                        <div style="font-size: 1.5rem; font-weight:700; color:var(--clr-primary); margin-bottom: 1rem;">
+                            Rs 350,000 <span style="font-size: 1rem; color:#888; text-decoration: line-through;">Rs
+                                420,000</span>
+                        </div>
+                        <a href="booking.html" class="btn-outline" style="width:100%">Book Deal Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Features -->
+    <section id="about" class="section">
+        <div class="section-container">
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>Crafted with the finest materials to ensure durability and lasting beauty.</p>
+                </div>
+                <div class="feature-item reveal delay-1">
+                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Reliable and swift shipping straight to your doorstep or office.</p>
+                </div>
+                <div class="feature-item reveal delay-2">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated team is here to assist you with any inquiries around the clock.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="footer">
+        <div class="footer-top">
+            <div class="section-container footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo text-white" style="margin-bottom: 1rem; display: inline-block;">
+                        <img src="assets/images/galaxy_logo.png" alt="Galaxy Furnitures"
+                            style="max-height: 60px; width: auto;">
+                    </a>
+                    <p class="text-light-gray mt-4">Redefining luxury living and elite workspaces. Your destination for
+                        premium furniture.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="domestic.html">Domestic Furniture</a></li>
+                        <li><a href="office.html">Office Furniture</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="booking.html" class="text-gold">Book Order Online</a></li>
+                        <li><a href="admin.html" class="text-light-gray" style="font-size: 0.8rem;"><i
+                                    class="fa-solid fa-lock"></i> Admin Portal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-phone" style="color:var(--clr-primary)"></i> Dilshad Hussain (Owner):
+                            0300-8486866</li>
+                        <li><i class="fa-solid fa-phone" style="color:var(--clr-primary)"></i> Sadaqat Ali (Sales):
+                            0303-9955417</li>
+                        <li><i class="fa-solid fa-phone" style="color:var(--clr-primary)"></i> Ahmad Dilshad (Sales):
+                            0300-8439706 <i class="fa-brands fa-whatsapp" style="color:#25D366"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Galaxy Furnitures. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/923008439706" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
